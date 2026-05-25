@@ -1,0 +1,45 @@
+@model List<StudentExamAttempt>
+@{
+    ViewData["Title"] = "History";
+}
+
+<div class="dashboard-topbar">
+    <div>
+        <h1 class="page-title mb-1">Attempt History</h1>
+        <p class="page-subtitle">Track submitted exams, scores, and result status.</p>
+    </div>
+    <a class="btn btn-outline-primary" asp-controller="Student" asp-action="Dashboard">Dashboard</a>
+</div>
+
+<div class="table-panel p-0">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Exam</th>
+                <th>Started</th>
+                <th>Submitted</th>
+                <th>Score</th>
+                <th>Status</th>
+                <th class="text-end">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Exam?.ExamTitle</td>
+                <td>@item.StartTime</td>
+                <td>@item.EndTime</td>
+                <td><strong>@item.Score</strong> <span class="text-muted small">(@item.Percentage%)</span></td>
+                <td><span class="badge-soft">@item.ResultStatus</span></td>
+                <td class="text-end">
+                    @if (item.IsSubmitted)
+                    {
+                        <a class="btn btn-sm btn-outline-primary" asp-controller="Exam" asp-action="Result" asp-route-id="@item.AttemptId">Result</a>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

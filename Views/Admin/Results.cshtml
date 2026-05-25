@@ -1,0 +1,14 @@
+@model List<StudentExamAttempt>
+@{
+    ViewData["Title"] = "Results";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="page-title mb-0">Results</h1>
+    <div><a class="btn btn-outline-success" asp-action="ExportResultsCsv">Export Excel/CSV</a> <a class="btn btn-outline-secondary" asp-action="ExportResultsPdf">Export PDF</a></div>
+</div>
+<table class="table table-bordered"><thead><tr><th>Student</th><th>Exam</th><th>Score</th><th>%</th><th>Status</th><th>Tab Switch</th><th>Fullscreen Exit</th></tr></thead><tbody>
+@foreach (var item in Model)
+{
+    <tr><td>@item.Student?.FullName</td><td>@item.Exam?.ExamTitle</td><td>@item.Score</td><td>@item.Percentage</td><td>@item.ResultStatus</td><td>@item.TabSwitchCount</td><td>@item.FullscreenExitCount</td></tr>
+}
+</tbody></table>

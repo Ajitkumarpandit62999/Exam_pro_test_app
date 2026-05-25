@@ -1,0 +1,11 @@
+@model List<CheatingLog>
+@{
+    ViewData["Title"] = "Cheating Logs";
+}
+<h1 class="page-title">Tab Switch / Activity Logs</h1>
+<table class="table table-bordered"><thead><tr><th>Time</th><th>Student Name</th><th>Email</th><th>Attempt</th><th>Activity</th><th>Description</th></tr></thead><tbody>
+@foreach (var item in Model)
+{
+    <tr><td>@item.CreatedDateTime</td><td>@item.Student?.FullName</td><td>@item.Student?.Email</td><td>@item.AttemptId</td><td>@item.ActivityType</td><td>@item.ActivityDescription</td></tr>
+}
+</tbody></table>

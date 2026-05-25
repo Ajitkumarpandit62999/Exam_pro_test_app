@@ -1,0 +1,94 @@
+@model List<Question>
+@{
+    ViewData["Title"] = "Manage Questions";
+}
+
+<div class="dashboard-topbar">
+    <div>
+        <h1 class="page-title mb-1">Manage Questions</h1>
+        <p class="page-subtitle">Search, filter, edit, and upload the MCQ bank.</p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        <a class="btn btn-primary" asp-action="QuestionForm">Add MCQ</a>
+        <a class="btn btn-outline-primary" asp-action="QuestionForm" asp-route-IsPracticeQuestion="true">Add Practice MCQ</a>
+    </div>
+</div>
+
+<form method="get" class="portal-card mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-lg-5">
+            <label class="form-label">Search scope</label>
+            <select name="examId" asp-items="ViewBag.Exams" class="form-select">
+                <option value="">All exams and practice</option>
+            </select>
+        </div>
+        <div class="col-lg-4">
+            <label class="form-label">Difficulty</label>
+            <select name="difficulty" asp-items="Html.GetEnumSelectList<DifficultyLevel>()" class="form-select">
+                <option value="">All difficulties</option>
+            </select>
+        </div>
+        <div class="col-lg-3">
+            <button class="btn btn-primary w-100">Filter</button>
+        </div>
+    </div>
+</form>
+
+<form asp-action="BulkUploadQuestions" method="post" enctype="multipart/form-data" class="portal-card mb-3">
+    <div class="d-flex justify-content-between gap-3 flex-wrap mb-2">
+        <div>
+            <h2 class="h5 fw-bold mb-1">Bulk Upload MCQs</h2>
+            <p class="text-muted mb-0">CSV columns: QuestionText, OptionA, OptionB, OptionC, OptionD, CorrectOption, Explanation, Difficulty, Marks</p>
+        </div>
+        <button class="btn btn-outline-primary">Bulk Upload</button>
+    </div>
+    <div class="row g-2 align-items-end">
+        <div class="col-md-2">
+            <label class="form-label">Subject Id</label>
+            <input name="subjectId" class="form-control" required />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Exam Id</label>
+            <input name="examId" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">CSV</label>
+            <input type="file" name="file" class="form-control" accept=".csv" />
+        </div>
+        <div class="col-md-2 form-check mt-4">
+            <input name="isPracticeQuestion" value="true" class="form-check-input" type="checkbox" />
+            <label class="form-check-label">Practice</label>
+        </div>
+    </div>
+</form>
+
+<div class="table-panel p-0">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Question</th>
+                <th>Category</th>
+                <th>Difficulty</th>
+                <th>Practice</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.QuestionText</td>
+                <td>@(item.Exam?.ExamTitle ?? item.Subject?.SubjectName)</td>
+                <td><span class="badge-soft">@item.DifficultyLevel</span></td>
+                <td>@item.IsPracticeQuestion</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-primary" asp-action="QuestionForm" asp-route-id="@item.QuestionId">Edit</a>
+                    <form asp-action="DeleteQuestion" asp-route-id="@item.QuestionId" method="post" class="d-inline">
+                        <button class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

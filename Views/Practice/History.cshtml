@@ -1,0 +1,11 @@
+@model List<PracticeAttempt>
+@{
+    ViewData["Title"] = "Practice History";
+}
+<h1 class="page-title">Practice History</h1>
+<table class="table table-bordered"><thead><tr><th>Date</th><th>Difficulty</th><th>Score</th><th>Questions</th><th></th></tr></thead><tbody>
+@foreach (var item in Model)
+{
+    <tr><td>@item.StartTime</td><td>@item.DifficultyLevel</td><td>@item.Score</td><td>@item.TotalQuestions</td><td><a asp-action="Result" asp-route-id="@item.PracticeAttemptId">View</a></td></tr>
+}
+</tbody></table>

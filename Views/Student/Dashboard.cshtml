@@ -1,0 +1,112 @@
+@model ApplicationUser
+@{
+    ViewData["Title"] = "Student Dashboard";
+    var exams = (List<ExamCardViewModel>)ViewBag.Exams;
+    var history = (List<StudentExamAttempt>)ViewBag.History;
+    var submitted = history.Count(x => x.IsSubmitted);
+    var bestScore = history.Any(x => x.IsSubmitted) ? history.Where(x => x.IsSubmitted).Max(x => x.Percentage) : 0;
+    var avgScore = history.Any(x => x.IsSubmitted) ? history.Where(x => x.IsSubmitted).Average(x => x.Percentage) : 0;
+    var weeklyPerformance = (List<WeeklyPerformancePoint>)ViewBag.WeeklyPerformance;
+}
+
+<div class="app-shell">
+    <aside class="app-sidebar">
+        <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+            <span class="brand-mark">E</span>
+            <span>ExamPro</span>
+        </a>
+        <nav class="side-nav">
+            <a class="active" asp-action="Dashboard"><span class="nav-glyph"></span>Dashboard</a>
+            <a asp-action="Exams"><span class="nav-glyph"></span>Live Exams</a>
+            <a asp-controller="Practice" asp-action="Select"><span class="nav-glyph"></span>Practice Exams</a>
+            <a asp-action="History"><span class="nav-glyph"></span>My Results</a>
+            <a asp-controller="Home" asp-action="Privacy"><span class="nav-glyph"></span>Privacy</a>
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                <button type="submit"><span class="nav-glyph"></span>Logout</button>
+            </form>
+        </nav>
+    </aside>
+
+    <main class="app-main">
+        <div class="dashboard-topbar">
+            <div>
+                <h1 class="page-title mb-1">Welcome, @Model.FullName</h1>
+                <p class="page-subtitle">Keep learning and keep improving.</p>
+            </div>
+            <div class="profile-chip">
+                <span class="avatar">@(string.IsNullOrWhiteSpace(Model.FullName) ? "A" : Model.FullName[..1])</span>
+                <span>@Model.FullName</span>
+            </div>
+        </div>
+
+        <section class="quick-grid mb-3">
+            <div class="stat-card"><span>Practice Exams</span><h3>@exams.Count(x => !x.AlreadyAttempted)</h3></div>
+            <div class="stat-card"><span>Live Exams</span><h3>@exams.Count</h3></div>
+            <div class="stat-card"><span>Best Score</span><h3>@Math.Round(bestScore)%</h3></div>
+            <div class="stat-card"><span>Avg. Score</span><h3>@Math.Round(avgScore)%</h3></div>
+        </section>
+
+        <section class="portal-card mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h2 class="h5 fw-bold mb-1">Weekly Performance</h2>
+                    <p class="page-subtitle">Average score from exams and completed practice attempts.</p>
+                </div>
+                <span class="badge-soft">Last 7 days</span>
+            </div>
+            <div class="analytics-bars">
+                @foreach (var point in weeklyPerformance)
+                {
+                    var barHeight = Math.Clamp((double)point.AveragePercentage, 4, 100);
+                    <div class="analytics-bar-item">
+                        <div class="analytics-value">@Math.Round(point.AveragePercentage)%</div>
+                        <div class="analytics-track">
+                            <span style="--bar-size:@barHeight%; height:@barHeight%"></span>
+                        </div>
+                        <strong>@point.Label</strong>
+                        <small>@point.AttemptCount attempt@(point.AttemptCount == 1 ? "" : "s")</small>
+                    </div>
+                }
+            </div>
+        </section>
+
+        <section class="split-grid">
+            <div class="portal-card">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h2 class="h5 fw-bold mb-0">Available Exams</h2>
+                    <a class="btn btn-light btn-sm" asp-action="Exams">View all</a>
+                </div>
+                @foreach (var exam in exams.Take(5))
+                {
+                    <div class="activity-item">
+                        <div class="activity-icon">E</div>
+                        <div class="d-flex justify-content-between gap-3">
+                            <div>
+                                <strong>@exam.ExamTitle</strong>
+                                <div class="text-muted small">@exam.SubjectName | @exam.DurationInMinutes min | @exam.TotalMarks marks</div>
+                            </div>
+                            <a class="btn btn-sm @(exam.CanAttempt ? "btn-primary" : "btn-secondary disabled")" asp-controller="Exam" asp-action="Instructions" asp-route-id="@exam.ExamId">Start</a>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="portal-card">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h2 class="h5 fw-bold mb-0">Recent Exams</h2>
+                    <span class="badge-soft">@submitted submitted</span>
+                </div>
+                @foreach (var item in history.Take(5))
+                {
+                    <div class="activity-item">
+                        <div class="activity-icon">R</div>
+                        <div>
+                            <strong>@item.Exam?.ExamTitle</strong>
+                            <div class="text-muted small">@item.ResultStatus | @item.Percentage%</div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+    </main>
+</div>

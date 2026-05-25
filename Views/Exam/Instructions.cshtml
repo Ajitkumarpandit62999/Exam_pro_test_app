@@ -1,0 +1,18 @@
+@model ExamInstructionsViewModel
+@{
+    ViewData["Title"] = "Exam Instructions";
+}
+<form id="instructionsForm" asp-action="Start" method="post" class="portal-card">
+    <input name="examId" value="@Model.ExamId" type="hidden" />
+    <h1 class="page-title">@Model.ExamTitle</h1>
+    <ul>
+        <li>Duration: @Model.DurationInMinutes minutes.</li>
+        <li>Total marks: @Model.TotalMarks. Passing marks: @Model.PassingMarks.</li>
+        <li>Negative marking: @(Model.NegativeMarkingEnabled ? "Enabled" : "Disabled").</li>
+        <li>Allowed tab-switch count: @Model.AllowedTabSwitchCount.</li>
+        <li>Do not switch tabs, minimize the browser, exit fullscreen, right-click, copy, or paste.</li>
+        <li>The server validates time, attempt ownership, duplicate submission, and tab-switch limits.</li>
+    </ul>
+    <div class="alert alert-info">Your answers, result, tab-switch count, fullscreen exits, and warning logs are saved for exam review.</div>
+    <button id="startBtn" class="btn btn-primary">Start Exam</button>
+</form>

@@ -1,0 +1,92 @@
+@model Question
+@{
+    ViewData["Title"] = "Question";
+}
+
+<form asp-action="QuestionForm" method="post" class="portal-card">
+    <div class="dashboard-topbar">
+        <div>
+            <div class="eyebrow">Dashboard / Questions / Add MCQ</div>
+            <h1 class="page-title mb-1">Add New MCQ</h1>
+            <p class="page-subtitle">Create exam or practice questions with options and scoring.</p>
+        </div>
+        <button class="btn btn-primary">Save Question</button>
+    </div>
+
+    <input asp-for="QuestionId" type="hidden" />
+    <div class="row g-3">
+        <div class="col-md-4">
+            <label asp-for="SubjectId" class="form-label"></label>
+            <select asp-for="SubjectId" asp-items="ViewBag.Subjects" class="form-select"></select>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="ExamId" class="form-label"></label>
+            <select asp-for="ExamId" asp-items="ViewBag.Exams" class="form-select">
+                <option value="">Practice only</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="DifficultyLevel" class="form-label">Difficulty Level</label>
+            <select asp-for="DifficultyLevel" asp-items="Html.GetEnumSelectList<DifficultyLevel>()" class="form-select"></select>
+        </div>
+        <div class="col-12">
+            <label asp-for="QuestionText" class="form-label">Question</label>
+            <textarea asp-for="QuestionText" class="form-control" rows="3" placeholder="Enter your question"></textarea>
+            <span asp-validation-for="QuestionText" class="text-danger"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="ScenarioText" class="form-label">Scenario Text</label>
+            <textarea asp-for="ScenarioText" class="form-control" rows="3" placeholder="Optional scenario or passage"></textarea>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="OptionA" class="form-label">Option A</label>
+            <input asp-for="OptionA" class="form-control" placeholder="Option A" />
+        </div>
+        <div class="col-md-6">
+            <label asp-for="OptionB" class="form-label">Option B</label>
+            <input asp-for="OptionB" class="form-control" placeholder="Option B" />
+        </div>
+        <div class="col-md-6">
+            <label asp-for="OptionC" class="form-label">Option C</label>
+            <input asp-for="OptionC" class="form-control" placeholder="Option C" />
+        </div>
+        <div class="col-md-6">
+            <label asp-for="OptionD" class="form-label">Option D</label>
+            <input asp-for="OptionD" class="form-control" placeholder="Option D" />
+        </div>
+        <div class="col-md-3">
+            <label asp-for="CorrectOption" class="form-label">Correct Option</label>
+            <select asp-for="CorrectOption" class="form-select">
+                <option>A</option>
+                <option>B</option>
+                <option>C</option>
+                <option>D</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="Marks" class="form-label"></label>
+            <input asp-for="Marks" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label asp-for="NegativeMarks" class="form-label">Negative Marks</label>
+            <input asp-for="NegativeMarks" class="form-control" />
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+            <div class="form-check mb-2">
+                <input asp-for="IsPracticeQuestion" class="form-check-input" />
+                <label asp-for="IsPracticeQuestion" class="form-check-label">Practice Question</label>
+            </div>
+        </div>
+        <div class="col-12">
+            <label asp-for="Explanation" class="form-label"></label>
+            <textarea asp-for="Explanation" class="form-control" rows="3" placeholder="Add explanation shown after practice or review"></textarea>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end gap-2 mt-4">
+        <a class="btn btn-light" asp-action="Questions">Cancel</a>
+        <button class="btn btn-primary">Save Question</button>
+    </div>
+</form>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

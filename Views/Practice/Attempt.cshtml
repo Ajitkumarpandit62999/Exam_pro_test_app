@@ -1,0 +1,36 @@
+@model PracticeAttemptViewModel
+@{
+    ViewData["Title"] = "Practice Attempt";
+}
+
+<form asp-action="Submit" method="post" class="practice-shell">
+    <input name="practiceAttemptId" value="@Model.PracticeAttemptId" type="hidden" />
+    <div class="practice-header">
+        <div>
+            <span class="auth-kicker">Programming MCQ</span>
+            <h1>Practice Attempt</h1>
+        </div>
+        <button class="btn btn-primary">Submit Practice</button>
+    </div>
+    @foreach (var q in Model.Questions)
+    {
+        <section class="practice-question">
+            <div class="question-index">@q.Number</div>
+            <div class="flex-grow-1">
+                @if (!string.IsNullOrWhiteSpace(q.ScenarioText))
+                {
+                    <div class="scenario mb-3">@q.ScenarioText</div>
+                }
+                <h3>@q.QuestionText</h3>
+                @foreach (var option in new[] { ("A", q.OptionA), ("B", q.OptionB), ("C", q.OptionC), ("D", q.OptionD) })
+                {
+                    <label class="option-row d-block">
+                        <input type="radio" name="answers[@q.QuestionId]" value="@option.Item1" />
+                        <strong>@option.Item1.</strong> @option.Item2
+                    </label>
+                }
+            </div>
+        </section>
+    }
+    <button class="btn btn-primary btn-lg mt-3">Submit Practice</button>
+</form>

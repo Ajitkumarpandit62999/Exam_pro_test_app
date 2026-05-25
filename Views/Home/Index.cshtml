@@ -1,0 +1,58 @@
+@{
+    ViewData["Title"] = "Smart Online Examination Platform";
+    var isAdmin = User.IsInRole("Admin");
+    var isStudent = User.IsInRole("Student");
+}
+
+<section class="landing-wrap">
+    <div class="landing-hero">
+        <div class="landing-copy">
+            <span class="eyebrow">ExamPro</span>
+            <h1>Smart Online Examination Platform</h1>
+            <p>
+                Practice, attempt real exams, manage MCQs, and review performance from one polished portal
+                for students and administrators.
+            </p>
+            <div class="landing-actions">
+                @if (isAdmin)
+                {
+                    <a class="btn btn-primary btn-lg" asp-controller="Admin" asp-action="Dashboard">Open Dashboard</a>
+                }
+                else if (isStudent)
+                {
+                    <a class="btn btn-primary btn-lg" asp-controller="Practice" asp-action="Select">Start Practice</a>
+                    <a class="btn btn-light btn-lg" asp-controller="Student" asp-action="Exams">View Exams</a>
+                }
+                else
+                {
+                    <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Login">Log in</a>
+                    <a class="btn btn-light btn-lg" asp-controller="Account" asp-action="Register">Register</a>
+                }
+            </div>
+        </div>
+        <div aria-hidden="true"></div>
+    </div>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">P</div>
+            <strong>Practice Mode</strong>
+            <span>Choose difficulty level and practice MCQs.</span>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">E</div>
+            <strong>Real Exam Mode</strong>
+            <span>Timed exams with a focused attempt screen.</span>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">S</div>
+            <strong>Anti-Cheating</strong>
+            <span>Tab switching detection and exam warnings.</span>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">R</div>
+            <strong>Instant Results</strong>
+            <span>Get result status and score analysis quickly.</span>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,52 @@
+@model ResultViewModel
+@{
+    ViewData["Title"] = "Result";
+    var scoreDegrees = Math.Clamp((double)Model.Percentage, 0, 100) * 3.6;
+}
+
+<div class="result-layout">
+    <section class="portal-card text-center">
+        <a class="navbar-brand fw-bold justify-content-center" asp-controller="Home" asp-action="Index">
+            <span class="brand-mark">E</span>
+            <span>ExamPro</span>
+        </a>
+        <h1 class="h4 fw-bold mt-3">Exam Completed!</h1>
+        <p class="text-muted">@Model.ExamTitle</p>
+        <div class="score-ring" style="--score-deg: @(scoreDegrees)deg;">
+            <div>
+                <strong>@Math.Round(Model.Percentage)%</strong>
+                <span>@Model.Score score</span>
+            </div>
+        </div>
+        <div class="d-flex justify-content-center gap-2">
+            <a class="btn btn-primary" asp-controller="Student" asp-action="Dashboard">Dashboard</a>
+            <a class="btn btn-outline-primary" asp-controller="Student" asp-action="History">My Results</a>
+        </div>
+    </section>
+
+    <section class="portal-card">
+        <h2 class="h5 fw-bold mb-3">Result Summary</h2>
+        <table class="table">
+            <tbody>
+                <tr><td>Total Score</td><td class="text-end fw-bold">@Model.Score</td></tr>
+                <tr><td>Percentage</td><td class="text-end fw-bold">@Model.Percentage%</td></tr>
+                <tr><td>Status</td><td class="text-end fw-bold">@Model.ResultStatus</td></tr>
+                <tr><td>Tab Switches</td><td class="text-end fw-bold">@Model.TabSwitchCount</td></tr>
+                <tr><td>Fullscreen Exits</td><td class="text-end fw-bold">@Model.FullscreenExitCount</td></tr>
+                <tr><td>Auto Submitted</td><td class="text-end fw-bold">@Model.IsAutoSubmitted</td></tr>
+            </tbody>
+        </table>
+
+        <h2 class="h6 fw-bold mt-4">Sectional Analysis</h2>
+        <div class="d-grid gap-3">
+            <div>
+                <div class="d-flex justify-content-between small fw-bold mb-1"><span>Exam Accuracy</span><span>@Math.Round(Model.Percentage)%</span></div>
+                <div class="progress-slim"><span style="width:@Math.Clamp((double)Model.Percentage, 0, 100)%"></span></div>
+            </div>
+            <div>
+                <div class="d-flex justify-content-between small fw-bold mb-1"><span>Integrity Score</span><span>@(Model.TabSwitchCount == 0 && Model.FullscreenExitCount == 0 ? "100" : "75")%</span></div>
+                <div class="progress-slim"><span style="width:@(Model.TabSwitchCount == 0 && Model.FullscreenExitCount == 0 ? "100" : "75")%"></span></div>
+            </div>
+        </div>
+    </section>
+</div>

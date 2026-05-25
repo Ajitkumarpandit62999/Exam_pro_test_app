@@ -1,0 +1,65 @@
+@model PracticeSelectionViewModel
+@{
+    ViewData["Title"] = "Practice";
+}
+
+<section class="practice-hero compact">
+    <div>
+        <span class="auth-kicker">Practice setup</span>
+        <h1>Choose the questions you want to practice</h1>
+        <p>Select a subject and difficulty, or let ExamPro pick the next level from your previous score.</p>
+    </div>
+</section>
+
+<section class="split-grid mt-3">
+    <form asp-action="StartCustom" method="post" class="portal-card">
+        <h2 class="h4 fw-bold mb-1">Manual Practice</h2>
+        <p class="text-muted">Pick the question type before starting.</p>
+
+        <div class="mb-3">
+            <label class="form-label" for="subjectId">Subject</label>
+            <select id="subjectId" name="subjectId" class="form-select">
+                <option value="">All subjects</option>
+                @foreach (var subject in Model.Subjects)
+                {
+                    <option value="@subject.SubjectId">@subject.SubjectName (@subject.QuestionCount)</option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="difficulty">Difficulty</label>
+            <select id="difficulty" name="difficulty" class="form-select">
+                <option value="">All difficulties</option>
+                @foreach (var level in Enum.GetValues<DifficultyLevel>())
+                {
+                    var count = Model.AvailableCounts.TryGetValue(level, out var value) ? value : 0;
+                    <option value="@level">@level (@count)</option>
+                }
+            </select>
+        </div>
+
+        <button class="btn btn-primary w-100">Start Selected Practice</button>
+    </form>
+
+    <div class="portal-card">
+        <h2 class="h4 fw-bold mb-1">Adaptive Practice</h2>
+        <p class="text-muted">ExamPro chooses your next level from your previous result.</p>
+        <form asp-action="Start" method="post">
+            <button class="btn btn-outline-primary w-100">Start Adaptive Practice</button>
+        </form>
+
+        <div class="row g-2 mt-3">
+            @foreach (var level in Enum.GetValues<DifficultyLevel>())
+            {
+                var count = Model.AvailableCounts.TryGetValue(level, out var value) ? value : 0;
+                <div class="col-6">
+                    <div class="stat-card practice-count">
+                        <span>@level</span>
+                        <h3>@count</h3>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

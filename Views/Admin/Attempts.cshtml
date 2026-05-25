@@ -1,0 +1,11 @@
+@model List<StudentExamAttempt>
+@{
+    ViewData["Title"] = "Attempts";
+}
+<h1 class="page-title">Exam Attempts</h1>
+<table class="table table-bordered"><thead><tr><th>Student</th><th>Exam</th><th>Started</th><th>Submitted</th><th>Score</th><th>Status</th></tr></thead><tbody>
+@foreach (var item in Model)
+{
+    <tr><td>@item.Student?.FullName</td><td>@item.Exam?.ExamTitle</td><td>@item.StartTime</td><td>@item.IsSubmitted</td><td>@item.Score</td><td>@item.ResultStatus</td></tr>
+}
+</tbody></table>

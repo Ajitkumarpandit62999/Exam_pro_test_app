@@ -1,0 +1,22 @@
+@model Exam
+@{
+    ViewData["Title"] = "Exam";
+}
+<form asp-action="ExamForm" method="post" class="portal-card">
+    <h1 class="page-title">Exam</h1>
+    <input asp-for="ExamId" type="hidden" />
+    <div class="row g-3">
+        <div class="col-md-6"><label asp-for="SubjectId" class="form-label"></label><select asp-for="SubjectId" asp-items="ViewBag.Subjects" class="form-select"></select></div>
+        <div class="col-md-6"><label asp-for="ExamTitle" class="form-label"></label><input asp-for="ExamTitle" class="form-control" /><span asp-validation-for="ExamTitle" class="text-danger"></span></div>
+        <div class="col-12"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" class="form-control"></textarea></div>
+        <div class="col-md-3"><label asp-for="DurationInMinutes" class="form-label"></label><input asp-for="DurationInMinutes" class="form-control" /></div>
+        <div class="col-md-3"><label asp-for="TotalMarks" class="form-label"></label><input asp-for="TotalMarks" class="form-control" /></div>
+        <div class="col-md-3"><label asp-for="PassingMarks" class="form-label"></label><input asp-for="PassingMarks" class="form-control" /></div>
+        <div class="col-md-3"><label asp-for="AllowedTabSwitchCount" class="form-label"></label><input asp-for="AllowedTabSwitchCount" class="form-control" /></div>
+        <div class="col-md-4 form-check ms-2"><input asp-for="NegativeMarkingEnabled" class="form-check-input" /><label asp-for="NegativeMarkingEnabled" class="form-check-label"></label></div>
+        <div class="col-md-4 form-check"><input asp-for="AllowMultipleAttempts" class="form-check-input" /><label asp-for="AllowMultipleAttempts" class="form-check-label"></label></div>
+        <div class="col-md-3 form-check"><input asp-for="IsActive" class="form-check-input" /><label asp-for="IsActive" class="form-check-label"></label></div>
+    </div>
+    <button class="btn btn-primary mt-3">Save</button>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

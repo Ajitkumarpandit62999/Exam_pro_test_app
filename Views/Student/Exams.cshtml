@@ -1,0 +1,38 @@
+@model List<ExamCardViewModel>
+@{
+    ViewData["Title"] = "Available Exams";
+}
+
+<div class="dashboard-topbar">
+    <div>
+        <h1 class="page-title mb-1">Available Exams</h1>
+        <p class="page-subtitle">Choose a live exam and review the time, marks, and pass score.</p>
+    </div>
+    <a class="btn btn-outline-primary" asp-controller="Student" asp-action="Dashboard">Dashboard</a>
+</div>
+
+<div class="row g-3">
+@foreach (var exam in Model)
+{
+    <div class="col-md-6">
+        <div class="portal-card h-100">
+            <div class="d-flex justify-content-between gap-3">
+                <div>
+                    <span class="eyebrow">@exam.SubjectName</span>
+                    <h2 class="h4 fw-bold mt-1">@exam.ExamTitle</h2>
+                </div>
+                <span class="badge-soft">@(exam.CanAttempt ? "Open" : "Done")</span>
+            </div>
+            <p class="text-muted">@exam.Description</p>
+            <div class="d-flex gap-2 flex-wrap text-muted small">
+                <span>@exam.DurationInMinutes min</span>
+                <span>|</span>
+                <span>@exam.TotalMarks marks</span>
+                <span>|</span>
+                <span>Pass @exam.PassingMarks</span>
+            </div>
+            <a class="btn btn-primary mt-3 @(exam.CanAttempt ? "" : "disabled")" asp-controller="Exam" asp-action="Instructions" asp-route-id="@exam.ExamId">Start Exam</a>
+        </div>
+    </div>
+}
+</div>

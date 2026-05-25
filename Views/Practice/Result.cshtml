@@ -1,0 +1,25 @@
+@model PracticeAttempt
+@{
+    ViewData["Title"] = "Practice Result";
+    var percentage = Model.TotalQuestions == 0 ? 0 : Math.Round(Model.Score / Model.TotalQuestions * 100, 0);
+    var next = percentage < 50 ? "Easy" : percentage >= 80 ? "Hard" : "Medium";
+}
+
+<div class="portal-card result-hero">
+    <span class="auth-kicker">Practice result</span>
+    <h1>@Model.Score / @Model.TotalQuestions</h1>
+    <p>Your next adaptive practice level will be <strong>@next</strong>.</p>
+    <a class="btn btn-primary" asp-action="Select">Continue Practice</a>
+</div>
+
+@foreach (var answer in Model.PracticeAnswers)
+{
+    <div class="portal-card mb-3">
+        <div class="d-flex justify-content-between gap-3">
+            <strong>@answer.Question?.QuestionText</strong>
+            <span class="badge @(answer.IsCorrect ? "bg-success" : "bg-danger")">@(answer.IsCorrect ? "Correct" : "Wrong")</span>
+        </div>
+        <div class="mt-2">Your answer: @(answer.SelectedOption ?? "Not answered") | Correct: @answer.Question?.CorrectOption</div>
+        <div class="text-muted mt-2">@answer.Question?.Explanation</div>
+    </div>
+}

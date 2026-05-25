@@ -1,0 +1,11 @@
+@model List<Exam>
+@{
+    ViewData["Title"] = "Exams";
+}
+<div class="d-flex justify-content-between align-items-center mb-3"><h1 class="page-title mb-0">Exams</h1><a class="btn btn-primary" asp-action="ExamForm">Add Exam</a></div>
+<table class="table table-bordered"><thead><tr><th>Title</th><th>Subject</th><th>Duration</th><th>Marks</th><th>Active</th><th></th></tr></thead><tbody>
+@foreach (var item in Model)
+{
+    <tr><td>@item.ExamTitle</td><td>@item.Subject?.SubjectName</td><td>@item.DurationInMinutes min</td><td>@item.TotalMarks</td><td>@item.IsActive</td><td class="text-end"><a class="btn btn-sm btn-outline-primary" asp-action="ExamForm" asp-route-id="@item.ExamId">Edit</a><form asp-action="DeleteExam" asp-route-id="@item.ExamId" method="post" class="d-inline"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>
+}
+</tbody></table>

@@ -1,0 +1,84 @@
+@model ExamAttemptViewModel
+@{
+    ViewData["Title"] = "Live Exam";
+}
+
+<div data-exam-attempt data-attempt-id="@Model.AttemptId" data-remaining-seconds="@Model.RemainingSeconds" data-save-url="@Url.Action("SaveAnswer", "Exam")" data-log-url="@Url.Action("LogActivity", "Exam")">
+    <form id="submitExamForm" asp-action="Submit" method="post">
+        <input name="attemptId" value="@Model.AttemptId" type="hidden" />
+    </form>
+    @Html.AntiForgeryToken()
+
+    <div class="exam-shell">
+        <div class="exam-topbar">
+            <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+                <span class="brand-mark">E</span>
+                <span>ExamPro</span>
+            </a>
+            <div class="fw-bold">@Model.ExamTitle</div>
+            <div class="d-flex align-items-center gap-2">
+                <span id="timer" class="timer"></span>
+                <button type="submit" form="submitExamForm" class="btn btn-primary">Submit Exam</button>
+            </div>
+        </div>
+
+        <div class="exam-content">
+            <aside class="exam-aside">
+                <h2 class="h6 fw-bold mb-3">Sections</h2>
+                <p class="small fw-bold mb-2">Questions</p>
+                <div class="question-palette">
+                    @foreach (var q in Model.Questions)
+                    {
+                        <button type="button" data-question-jump class="btn btn-outline-secondary">@q.Number</button>
+                    }
+                </div>
+                <div class="legend">
+                    <span><i class="legend-mark answered"></i> Answered</span>
+                    <span><i class="legend-mark"></i> Not Answered</span>
+                    <span><i class="legend-mark review"></i> Marked</span>
+                </div>
+            </aside>
+
+            <main class="exam-question">
+                @foreach (var q in Model.Questions)
+                {
+                    <section data-question-panel data-question-id="@q.QuestionId" class="d-none">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h1 class="h6 fw-bold mb-0">Question @q.Number of @Model.Questions.Count</h1>
+                        </div>
+                        @if (!string.IsNullOrWhiteSpace(q.ScenarioText))
+                        {
+                            <div class="scenario mb-3">@q.ScenarioText</div>
+                        }
+                        <p class="fw-bold">@q.QuestionText</p>
+                        @foreach (var option in new[] { ("A", q.OptionA), ("B", q.OptionB), ("C", q.OptionC), ("D", q.OptionD) })
+                        {
+                            <label class="option-row d-block">
+                                <input type="radio" name="q_@q.QuestionId" value="@option.Item1" checked="@(q.SelectedOption == option.Item1)" />
+                                <strong>@option.Item1.</strong> @option.Item2
+                            </label>
+                        }
+                    </section>
+                }
+
+                <div class="d-flex gap-2 mt-4">
+                    <button id="prevBtn" type="button" class="btn btn-outline-primary">Previous</button>
+                    <button id="reviewBtn" type="button" class="btn btn-outline-secondary">Mark for Review</button>
+                    <button id="nextBtn" type="button" class="btn btn-primary ms-auto">Next</button>
+                </div>
+            </main>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="warningModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title">Warning</h5></div>
+            <div class="modal-body"><p id="warningText"></p></div>
+            <div class="modal-footer"><button type="button" class="btn btn-primary" data-bs-dismiss="modal">Continue</button></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts { <script src="~/js/exam/exam-monitor.js" asp-append-version="true"></script> }
